@@ -352,6 +352,127 @@ const FLEET=[['','כל גדלי הצי'],['unknown','לא ידוע'],['1-5','1�
 const SUPPLIERS=['נתיב ליסינג','דרך ליסינג','צומת רכב'];
 const LTYPES=['מטה','סניף','מוסך','מחסן','דואר'];
 
+
+/* ---------- demo data (fictional, removable) ---------- */
+function demoSeed(){
+ const users=[{id:'u1',name:'מיכל לוי',role:'owner',color:'#0b5cc0'},{id:'u2',name:'אורי כהן',role:'sales',color:'#b26a00'}];
+ const rows=[
+ ['צינור הצפון שירותי מיזוג','צינור הצפון','חברה','מיזוג אוויר','חיפה','tzinor-north.example','045550101','u1','v','דרך העצמאות 41'],
+ ['אופק בנייה ופיתוח בע״מ','אופק','חברה','בנייה','נתניה','ofek-build.example','095550102','u1','v','רחוב הסדנאות 8'],
+ ['קו ישיר הובלות','קו ישיר','חברה','הובלות','אשדוד','kav-yashir.example','085550103','u1','v','רחוב הנמל 15'],
+ ['מעבדות גליל','','חברה','מעבדות','כרמיאל','galil-labs.example','045550104','u2','n',''],
+ ['שומרי העמק אבטחה','','חברה','אבטחה','עפולה','','045550105','u2','v','רחוב התעשייה 3'],
+ ['ברק חשמל ותשתיות','ברק','חברה','חשמל','פתח תקווה','barak-elec.example','035550106','u1','v','רחוב החרש 22'],
+ ['נקי פלוס שירותי ניקיון','נקי פלוס','חברה','ניקיון','רמת גן','naki-plus.example','035550107','u2','v','רחוב ז׳בוטינסקי 120'],
+ ['שמש ירוקה מערכות סולאריות','שמש ירוקה','חברה','אנרגיה סולארית','באר שבע','green-sun.example','085550108','u2','v','שדרות התעשייה 5'],
+ ['מים זורמים אינסטלציה','','עוסק','אינסטלציה','ירושלים','','025550109','u1','-',''],
+ ['טעם ביתי קייטרינג','טעם ביתי','חברה','קייטרינג','חולון','taam-bayti.example','035550110','u1','v','רחוב המלאכה 9'],
+ ['הפצת מזון השפלה','','חברה','הפצת מזון','רחובות','','085550111','u2','n',''],
+ ['רשת קשר תקשורת','רשת קשר','חברה','תקשורת','הרצליה','reshet-kesher.example','095550112','u1','v','רחוב המדע 11'],
+ ['בבית בריאות','','חברה','רפואה בבית','תל אביב','babayit-health.example','035550113','u1','-',''],
+ ['גן עדן פיתוח נוף','','עוסק','גינון ופיתוח נוף','כפר סבא','','095550114','u2','-',''],
+ ['מגן הדברה','','חברה','הדברה','ראשון לציון','magen-pest.example','035550115','u1','v','רחוב הצורפים 4'],
+ ['מעליות המרכז','','חברה','מעליות','מודיעין','','085550116','u1','n',''],
+ ['אלומיניום הגליל','','חברה','אלומיניום','נצרת','','045550117','u2','-',''],
+ ['קירור דרום','','עוסק','קירור','אילת','','085550118','u1','v','רחוב הקדרים 2'],
+ ['להבה שירותי גז','להבה','חברה','גז','קריית שמונה','lehava-gas.example','045550119','u2','v','רחוב התעשייה 14'],
+ ['טכנו מים טיהור','','חברה','טיהור מים','בית שמש','','025550120','u1','-',''],
+ ['דלתא אחזקת מבנים','דלתא','חברה','אחזקת מבנים','תל אביב','delta-fm.example','035550121','u1','v','רחוב הברזל 30'],
+ ['יעד שליחויות','','חברה','שליחויות','ראשון לציון','','035550122','u2','-',''],
+ ['אבן ובניין חומרי בניין','','חברה','חומרי בניין','באר שבע','','085550123','u2','n',''],
+ ['כנרת הסעות ותיירות','','חברה','הסעות','טבריה','kinneret-tours.example','045550124','u1','v','רחוב הגליל 7'],
+ ['מגדל ניהול נכסים','','חברה','ניהול נכסים','הרצליה','','095550125','u1','-',''],
+ ['אור מערכות מצלמות','','עוסק','מצלמות אבטחה','נתניה','','095550126','u2','-',''],
+ ['הנדסת השרון ציוד מכני','','חברה','ציוד מכני','קיסריה','','045550127','u1','v','אזור תעשייה, רחוב האשל 6']];
+ const biz=[],locs=[],contacts=[],acts=[],tasks=[],opps=[];
+ rows.forEach((r,i)=>{const id='b'+(i+1);const [name,alias,kind,ind,city,web,ph,owner,hq,street]=r;
+  biz.push({id,name,alias,kind,ind,city,web:web?'https://'+web:'',email:web?'office@'+web:'',phone:normPhone(ph),phoneWa:false,owner,stage:'new',dnc:false,notNow:null,src:i<14?'מיפוי סבב 1':'מיפוי סבב 2',fleet:null,upd:{by:'u1',at:at(-20,9)}});
+  const c=CITIES[city];
+  if(hq==='v'){const h=(i*7919%100)/100;locs.push({id:'l'+id,bid:id,type:'מטה',primary:true,street,city,src:'אתר החברה + רשם החברות',status:'verified',verAt:at(-15,12),lon:c[0]+(h-.5)*.03,lat:c[1]+((h*3)%1-.5)*.03})}
+  if(hq==='n'){locs.push({id:'l'+id,bid:id,type:'מטה',primary:true,street:'',city,src:'שם העיר בלבד מהאתר',status:'needs',verAt:null,lon:null,lat:null})}});
+ const B=id=>biz.find(b=>b.id===id);
+ const C=(bid,name,role,pref,phone,extra={})=>{const c={id:'c'+(contacts.length+1),bid,name,role,pref,phone:normPhone(phone),waOk:!!phone&&phone.startsWith('05'),email:'',src:'שיחה עם המרכזייה',active:true,primary:!contacts.some(x=>x.bid===bid),auth:'',...extra};contacts.push(c);return c.id};
+ const A=(bid,cid,ch,dir,outcome,t,text,kind='summary',by='u1',late=0)=>acts.push({id:'a'+(acts.length+1),bid,cid,ch,dir,outcome,at:t,enteredAt:t+late,by,text,kind,manual:true});
+ const T=(bid,cid,title,due,owner='u1',done=false)=>tasks.push({id:'t'+(tasks.length+1),bid,cid,title,due,owner,done,doneAt:done?due:null});
+ // b1 service HVAC — full story
+ let r1=C('b1','רונית אבוטבול','מנהלת שירות','wa','0525550141',{email:'ronit@tzinor-north.example'});C('b1','יגאל ששון','אחראי רכב וצי','phone','0545550142');
+ B('b1').stage='need';B('b1').fleet={n:14,ver:false};
+ A('b1',null,'phone','out','done',at(-9,10,20),'המרכזייה: מנהלת השירות חוזרת ביום ראשון. השאירו את המספר שלה.');
+ A('b1',r1,'phone','out','done',at(-6,11,5),'כ־14 רכבי שירות, חלק מהחוזים מסתיימים ברבעון הבא. תבדוק עם הכספים לגבי רכבים חלופיים.');
+ A('b1',r1,'wa','out','sent',at(-2,9,40),'היי רונית, תודה על השיחה. מצרפת סיכום קצר: 14 רכבים, החלפה בתחילת השנה, צורך ברכב חלופי. אשמח לדבר שוב אחרי שתבדקי עם הכספים.','quote');
+ A('b1',r1,'wa','in','received',at(-1,17,12),'תודה! נחזור אלייך אחרי יום ראשון עם תשובה.','quote');
+ T('b1',r1,'לחזור לרונית לגבי מועד החלפת הרכבים',at(0,10,30));
+ opps.push({id:'o1',bid:'b1',title:'החלפת רכבי שירות',qty:14,qtyVer:false,types:'מסחרי קל, טנדר',km:'כ־35,000 בשנה',replace:dateStr(46),sub:true,stage:'need',supplier:'',transferAt:'',consent:false,shared:'',receiptAt:'',commission:''});
+ locs.push({id:'lb1b',bid:'b1',type:'סניף',primary:false,street:'רחוב ההסתדרות 90',city:'חיפה',src:'גוגל',status:'verified',verAt:at(-15,12),lon:35.06,lat:32.82});
+ locs.push({id:'lb1c',bid:'b1',type:'מחסן',primary:false,street:'רחוב החרושת 4',city:'כרמיאל',src:'אתר החברה',status:'verified',verAt:at(-15,12),lon:35.31,lat:32.91});
+ // b2 construction — overdue follow-up after no answer
+ let r2=C('b2','אבי נחום','מנהל רכש','email','0505550143',{email:'avi@ofek-build.example'});
+ B('b2').stage='sent';
+ A('b2',r2,'email','out','sent',at(-5,14,0),'פנייה ראשונה: הצגה קצרה ושאלה מי אחראי על הצי.');
+ A('b2',r2,'phone','out','noanswer',at(-3,12,15),'');
+ T('b2',r2,'שיחת מעקב למשרד הראשי',at(-1,11,0));
+ // b3 moving — transferred to supplier
+ let r3=C('b3','משה דהן','סמנכ״ל תפעול','phone','0525550144',{auth:'yes'});
+ B('b3').stage='transferred';B('b3').fleet={n:22,ver:true};
+ A('b3',r3,'meeting','out','done',at(-12,9,0),'פגישה במשרדי החברה. 22 משאיות קלות, החלפה בעוד כחודש. אישר העברת פרטים לספק.');
+ A('b3',r3,'phone','in','done',at(-4,16,30),'משה התקשר לוודא שהספק קיבל את הפרטים.');
+ T('b3',r3,'לבדוק עם הספק אם נשלחה הצעה',at(2,10,0));
+ opps.push({id:'o2',bid:'b3',title:'משאיות חלוקה',qty:22,qtyVer:true,types:'משאיות עד 12 טון',km:'כ־60,000 בשנה',replace:dateStr(18),sub:true,stage:'transferred',supplier:'נתיב ליסינג',transferAt:dateStr(-4),consent:true,shared:'שם החברה, איש קשר, טלפון, כמות וסוגי רכבים',receiptAt:dateStr(-3),commission:'לפי הסכם מסגרת, טרם נקבע'});
+ // b5 security — do not contact
+ B('b5').dnc=true;B('b5').stage='lost';
+ A('b5',null,'phone','in','done',at(-30,13,0),'ביקשו במפורש לא לפנות שוב.');
+ // b6 electric — not now
+ let r6=C('b6','שירן מלכה','מנהלת כספים','email','0545550146',{email:'shiran@barak-elec.example'});
+ B('b6').stage='talked';B('b6').notNow={reason:'חוזה ליסינג קיים עד סוף הרבעון הבא',until:dateStr(60)};
+ A('b6',r6,'phone','out','done',at(-20,10,0),'יש חוזה קיים. מוכנה לשמוע הצעה כחודשיים לפני סיומו.');
+ T('b6',r6,'לחזור לפני סיום החוזה הקיים',at(60,9,30));
+ opps.push({id:'o3',bid:'b6',title:'חידוש צי',qty:8,qtyVer:false,types:'רכבים פרטיים',km:'',replace:dateStr(75),sub:false,stage:'need',supplier:'',transferAt:'',consent:false,shared:'',receiptAt:'',commission:''});
+ // b7 cleaning — WA sent, no reply, overdue (u2)
+ let r7=C('b7','דנה פרץ','מנהלת תפעול','wa','0525550147');
+ B('b7').stage='sent';
+ A('b7',r7,'wa','out','sent',at(-6,9,15),'פנייה ראשונה בוואטסאפ עם הצגה קצרה.','summary','u2');
+ T('b7',r7,'תזכורת שנייה בוואטסאפ',at(-3,10,0),'u2');
+ // b8 solar — offer received
+ let r8=C('b8','עומר זיו','מנכ״ל','phone','0505550148',{auth:'yes'});
+ B('b8').stage='offer';B('b8').fleet={n:6,ver:true};
+ A('b8',r8,'phone','out','done',at(-15,11,0),'צריכים 6 טנדרים 4X4 לאתרי התקנה.','summary','u2');
+ A('b8',r8,'email','in','received',at(-2,15,20),'הספק שלח הצעה, עומר בודק ויחזור עד סוף השבוע.','summary','u2');
+ T('b8',r8,'לשאול את עומר מה דעתו על ההצעה',at(1,12,0),'u2');
+ opps.push({id:'o4',bid:'b8',title:'טנדרים לאתרי התקנה',qty:6,qtyVer:true,types:'טנדר 4X4',km:'כ־45,000 בשנה',replace:dateStr(32),sub:false,stage:'offer',supplier:'דרך ליסינג',transferAt:dateStr(-10),consent:true,shared:'שם, טלפון, כמות',receiptAt:dateStr(-9),commission:''});
+ // b9 plumbing — only attempt
+ A('b9',null,'phone','out','noanswer',at(-1,15,0),'');
+ T('b9',null,'לנסות שוב במרכזייה אחרי 16:00',at(0,16,15));
+ // b10 catering — closed
+ let r10=C('b10','ליאת גבאי','בעלים','phone','0525550150',{auth:'yes'});
+ B('b10').stage='closed';B('b10').fleet={n:3,ver:true};
+ A('b10',r10,'phone','in','done',at(-25,10,0),'אישרה שחתמה מול הספק על 3 רכבי חלוקה.');
+ opps.push({id:'o5',bid:'b10',title:'רכבי חלוקה מקוררים',qty:3,qtyVer:true,types:'מסחרי מקורר',km:'',replace:'',sub:false,stage:'closed',supplier:'נתיב ליסינג',transferAt:dateStr(-40),consent:true,shared:'שם, טלפון',receiptAt:dateStr(-39),commission:'נקבע, ממתין לתשלום'});
+ // b12 comms — today task, verified contact
+ let r12=C('b12','גיל רוזן','מנהל לוגיסטיקה','wa','0545550152');
+ B('b12').stage='talked';
+ A('b12',r12,'phone','out','done',at(-8,13,40),'מעוניין להבין אפשרויות לרכב חלופי. ביקש שנחזור אחרי סגירת התקציב.');
+ T('b12',r12,'לשלוח לגיל סיכום אפשרויות רכב חלופי',at(0,13,0));
+ opps.push({id:'o6',bid:'b12',title:'רכבי טכנאים',qty:null,qtyVer:false,types:'מסחרי קל',km:'',replace:dateStr(95),sub:true,stage:'need',supplier:'',transferAt:'',consent:false,shared:'',receiptAt:'',commission:''});
+ // b21 facility maint — contact but no next task
+ let r21=C('b21','נועה ברק','רכזת רכש','email','',{email:'noa@delta-fm.example'});
+ B('b21').stage='talked';
+ A('b21',r21,'email','in','received',at(-11,9,0),'ביקשה חומר כתוב על ליסינג תפעולי לעסקים.');
+ // b24 tours
+ C('b24','אלי עזרא','סדרן הסעות','phone','0505550154',{auth:'no'});
+ return {users,me:'u1',biz,contacts,locs,acts,tasks,opps,v:1};
+}
+
+
+const hasDemo=()=>S.biz.some(b=>b.demo);
+function addDemo(){if(hasDemo()){toast('נתוני ההדגמה כבר טעונים');return}
+ const d=demoSeed();const pre='demo-';const uid2=u=>u==='u1'?S.me:u==='u2'?pre+'u2':u;
+ const fix=x=>{const o={...x,demo:true,id:pre+x.id};if(o.bid)o.bid=pre+o.bid;if(o.cid)o.cid=pre+o.cid;for(const k of ['owner','by'])if(o[k])o[k]=uid2(o[k]);if(o.upd)o.upd={...o.upd,by:uid2(o.upd.by)};return o};
+ commit('נטענו נתוני הדגמה: 27 עסקים בדויים',()=>{if(!S.users.some(u=>u.id===pre+'u2'))S.users.push({id:pre+'u2',name:'אורי כהן',role:'sales',color:'#b26a00',demo:true});
+  for(const k of ['biz','contacts','locs','acts','tasks','opps'])S[k].push(...d[k].map(fix))})}
+function removeDemo(){const ids=new Set(S.biz.filter(b=>b.demo).map(b=>b.id));
+ commit('נתוני ההדגמה נמחקו',()=>{S.biz=S.biz.filter(b=>!b.demo);for(const k of ['contacts','locs','acts','tasks','opps'])S[k]=S[k].filter(x=>!x.demo&&!ids.has(x.bid));
+  S.users=S.users.filter(u=>!u.demo);for(const t of S.tasks)if(!S.users.some(u=>u.id===t.owner))t.owner=S.me;for(const b of S.biz)if(!S.users.some(u=>u.id===b.owner))b.owner=S.me;
+  if(ids.has(U.sel))U.sel=null})}
 /* ---------- state ---------- */
 const KEY='maslul-crm-v2';
 const EMPTY=()=>({users:[{id:'u1',name:'בעלים',role:'owner',color:'#0b5cc0'}],me:'u1',biz:[],contacts:[],locs:[],acts:[],tasks:[],opps:[],v:2});
@@ -476,7 +597,7 @@ function bizRow(b,opts={}){const d=dv(b);const nx=d.next;const late=nx&&lateTxt(
  const lastTxt=d.last?when(d.last.at)+' · '+CH[d.last.ch][0]:(d.attempt?'טרם תועד קשר':'טרם תועד');
  const att=!d.last&&d.attempt?`<span class="small muted">ניסיון אחרון: ${when(d.attempt.at)}</span>`:'';
  return `<div class="row ${U.sel===b.id?'on':''}" role="button" tabindex="0" data-a="open" data-id="${b.id}">
- <div class="r1"><b>${esc(b.name)}</b><span class="city">${esc(b.city)}</span>${b.dnc?`<span class="chip dnc">${ic('ban')}אין לפנות</span>`:''}${b.notNow?`<span class="chip nn">לא עכשיו</span>`:''}</div>
+ <div class="r1"><b>${esc(b.name)}</b><span class="city">${esc(b.city)}</span>${b.demo?'<span class="chip" style="--c:#6b7785">הדגמה</span>':''}${b.dnc?`<span class="chip dnc">${ic('ban')}אין לפנות</span>`:''}${b.notNow?`<span class="chip nn">לא עכשיו</span>`:''}</div>
  <div class="r2"><span>${esc(b.ind)}</span>${stageChip(b.stage)}${!d.touched&&!b.dnc?'<span class="chip" style="--c:#6b7785">טרם פנו</span>':''}${opts.hq?`<span class="chip ${HQL[d.hq][1]}">${HQL[d.hq][0]}</span>`:''}</div>
  <div class="r3"><span><i>קשר אחרון</i>${esc(lastTxt)}${att}</span><span><i>הפעולה הבאה</i>${nx?`<span class="${late?'late':''}">${esc(late||when(nx.due))}</span><span class="small" style="display:block">${esc(nx.title)}</span>`:'<span class="muted">אין פעולה מתוכננת</span>'}</span></div>
  ${opts.noact?'':`<div class="r4"><button class="btn sm" data-a="log" data-id="${b.id}">${ic('note')}תעד קשר</button><button class="btn sm wa ${b.dnc?'off':''}" data-a="wa" data-id="${b.id}">${ic('wa')}וואטסאפ</button></div>`}</div>`}
@@ -508,7 +629,8 @@ function viewToday(){const vis=S.biz.filter(canSee);
  const grp=(cls,key,title,items,fn,empty)=>`<section class="grp ${cls}"><header><h2>${title}</h2><span class="cnt">${items.length}</span><button class="btn sm" data-a="queue" data-k="${key}">ברשימה ${ic('back')}</button></header>
   ${items.length?items.slice(0,6).map(fn).join('')+(items.length>6?`<button class="more link" data-a="queue" data-k="${key}">ועוד ${items.length-6}</button>`:''):`<div class="empty">${empty}</div>`}</section>`;
  return `<div class="hd"><div class="t"><h1>היום</h1><span class="sub">${esc(fLong.format(now()))}</span><div class="sp"><button class="btn sm" data-a="palette">${ic('search')}<span class="hide-sm">חיפוש מהיר</span><kbd class="hide-sm" style="font-size:12px">Ctrl K</kbd></button><button class="icbtn" data-a="account" aria-label="חשבון">${av(S.me)}</button></div></div><div class="small muted net" data-s="${netState}" style="margin-top:4px">${NETL[netState]}</div></div>
- ${S.biz.length?'':`<div class="onb"><h2>מתחילים: טוענים את רשימת המועמדים</h2><p>המערכת ריקה. מדביקים או בוחרים קובץ CSV עם 27 המועמדים שמופו בשני הסבבים, בודקים בתצוגה המקדימה ושומרים. כולם ייכנסו כיעדים שעוד לא נוצר איתם קשר, בלי כתובת מטה ובלי גודל צי.</p><div class="foot"><button class="btn pri" data-a="import">${ic('imp')}ייבוא CSV</button><button class="btn" data-a="add-biz">${ic('plus')}הוספה ידנית</button></div></div>`}
+ ${S.biz.length?'':`<div class="onb"><h2>מתחילים: טוענים את רשימת המועמדים</h2><p>המערכת ריקה. מדביקים או בוחרים קובץ CSV עם 27 המועמדים שמופו בשני הסבבים, בודקים בתצוגה המקדימה ושומרים. כולם ייכנסו כיעדים שעוד לא נוצר איתם קשר, בלי כתובת מטה ובלי גודל צי.</p><div class="foot"><button class="btn pri" data-a="import">${ic('imp')}ייבוא CSV</button><button class="btn" data-a="add-biz">${ic('plus')}הוספה ידנית</button><button class="btn ghost" data-a="demo-add">טעינת נתוני הדגמה</button></div></div>`}
+ ${hasDemo()?`<div class="hint" style="margin:14px 22px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap">מוצגים נתוני הדגמה בדויים (מסומנים ״הדגמה״). נתונים אמיתיים שתוסיף יישמרו בנפרד.<button class="btn sm" data-a="demo-del" style="margin-inline-start:auto">מחיקת נתוני ההדגמה</button></div>`:''}
  <div class="kpis">${K.map(([k,l,n])=>`<button class="kpi" ${k&&k!=='withC'?`data-a="queue" data-k="${k}"`:'disabled'}><b>${n}</b><span>${l}</span></button>`).join('')}</div>
  <div class="queue">${grp('g1','due','לטיפול היום או באיחור',dueT,taskIt,'אין משימות פתוחות להיום.')}${grp('g2','untouched','טרם פנו אליהם',unt,untIt,'פנית לכל העסקים ברשימה.')}${grp('g3','replace','החלפות רכב קרובות',rep,repIt,'אין החלפות רכב ב־120 הימים הקרובים.')}</div>`}
 
@@ -686,6 +808,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  case 'mz':if(el.dataset.v==='fit')fitMap();else{MV.k=Math.min(Math.max(MV.k*(el.dataset.v==='in'?1.6:1/1.6),.9),40);drawMap()}break;
  case 'focus-pin':{const h=hqOf(id);if(U.mapList){openBiz(id);break}MV.cx=wx(h.lon);MV.cy=wy(h.lat);MV.k=Math.max(MV.k,6);MV.pop=h.id;U.sel=null;render();break}
  case 'palette':palette();break;
+ case 'demo-add':addDemo();break;
+ case 'demo-del':demoDelDialog();break;
  }});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(document.body.classList.contains('modal')){closeSheet();return}if(U.sel){closeBiz();return}}
@@ -925,12 +1049,13 @@ function exportDialog(){const L=sorted(filtered());const cq=s=>/[",\n]/.test(s)?
   r.querySelector('#dlc').onclick=()=>dl('maslul-'+ymd(now())+'.csv','\uFEFF'+r.querySelector('#out').value,'text/csv;charset=utf-8');r.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(r.querySelector('#out').value);toast('הועתק')}catch(e){const t=r.querySelector('#out');t.select();toast('סמנו והעתיקו ידנית (Ctrl C)')}}},true)}
 function accountDialog(){openSheet('חשבון',`${inp('un','השם שלך (מופיע בתיעוד ובמשימות)',me().name)}<div class="foot"><button class="btn pri" data-u="name">שמירת השם</button></div>
  <div class="hint net" data-s="${netState}">${NETL[netState]}</div>
- <div class="foot"><button class="btn sm" data-u="imp">${ic('imp')}ייבוא CSV</button><button class="btn sm" data-u="exp">${ic('exp')}ייצוא</button><button class="btn sm" data-u="bak">גיבוי מלא (JSON)</button><button class="btn sm ghost" data-u="out" style="color:var(--red)">יציאה</button></div>
+ <div class="foot"><button class="btn sm" data-u="imp">${ic('imp')}ייבוא CSV</button><button class="btn sm" data-u="exp">${ic('exp')}ייצוא</button><button class="btn sm" data-u="bak">גיבוי מלא (JSON)</button>${hasDemo()?'<button class="btn sm" data-u="ddel">מחיקת נתוני הדגמה</button>':'<button class="btn sm" data-u="dadd">טעינת נתוני הדגמה</button>'}<button class="btn sm ghost" data-u="out" style="color:var(--red)">יציאה</button></div>
  <p class="small muted">הנתונים נשמרים במסד הנתונים בשרת ומסתנכרנים בין מכשירים. גם בלי רשת אפשר לעבוד; השינויים יישלחו כשהחיבור יחזור.</p>`,r=>r.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{const u=b.dataset.u;
   if(u==='name'){const n=val('un').trim();if(!n)return;closeSheet();commit('השם עודכן',()=>{me().name=n});return}
   if(u==='bak'){dl('maslul-backup-'+ymd(now())+'.json',JSON.stringify(S,null,1),'application/json');return}
-  closeSheet();if(u==='imp')importDialog();if(u==='exp')exportDialog();
+  closeSheet();if(u==='dadd'){addDemo();return}if(u==='ddel'){demoDelDialog();return}if(u==='imp')importDialog();if(u==='exp')exportDialog();
   if(u==='out'){await fetch('/api/logout',{method:'POST'}).catch(()=>{});try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}))}
+function demoDelDialog(){const n=S.biz.filter(b=>b.demo).length;openSheet('מחיקת נתוני ההדגמה',`<p>יימחקו ${n} העסקים הבדויים וכל מה שקשור אליהם: אנשי קשר, פעילות, משימות, הזדמנויות ומיקומים. עסקים אמיתיים שהוספת לא ייפגעו.</p><div class="foot"><button class="btn pri" id="ok" style="background:var(--red);border-color:var(--red)">מחיקה</button><button class="btn ghost" id="no">ביטול</button></div>`,r=>{r.querySelector('#no').onclick=closeSheet;r.querySelector('#ok').onclick=()=>{closeSheet();removeDemo()}})}
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function showLogin(err){let L=document.getElementById('login');if(!L){L=document.createElement('div');L.id='login';document.body.appendChild(L)}
  L.innerHTML=`<form class="lbox" id="lf"><span class="sign"><svg viewBox="0 0 24 24"><use href="#i-sign"/></svg></span><h1>מסלול</h1><p class="muted">ניהול פניות ליסינג לעסקים</p><label class="f"><span>קוד כניסה</span><input id="lcode" type="password" autocomplete="current-password" required></label><button class="btn pri" style="min-height:48px">כניסה</button>${err?`<div class="hint err">${esc(err)}</div>`:''}</form>`;
