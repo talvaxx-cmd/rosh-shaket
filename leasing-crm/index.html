@@ -330,15 +330,16 @@ const pad=n=>String(n).padStart(2,'0');
 const dtl=t=>{const d=new Date(t);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const at=(off,h,m)=>{const d=new Date();d.setDate(d.getDate()+off);d.setHours(h,m||0,0,0);return d.getTime()};
 const dateStr=off=>{const d=new Date();d.setDate(d.getDate()+off);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-function normPhone(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d.startsWith('972'))return '+'+d;if(d.startsWith('0'))return '+972'+d.slice(1);return '+'+d}
-function showPhone(p){if(!p)return '';let d=p.replace(/\D/g,'');if(d.startsWith('972'))d='0'+d.slice(3);
+function normPhone(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(/^1[5789]00/.test(d))return d;if(d.startsWith('972'))return '+'+d;if(d.startsWith('0'))return '+972'+d.slice(1);return '+'+d}
+function showPhone(p){if(!p)return '';let d=p.replace(/\D/g,'');if(/^1[5789]00/.test(d))return d[0]+'-'+d.slice(1,4)+'-'+d.slice(4,7)+'-'+d.slice(7);if(d.startsWith('972'))d='0'+d.slice(3);
  if(d.length===10)return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);if(d.length===9)return d.slice(0,2)+'-'+d.slice(2,5)+'-'+d.slice(5);return d}
 const ltr=s=>`<bdi dir="ltr" class="ltr">${esc(s)}</bdi>`;
 const normName=s=>String(s||'').toLowerCase().replace(/בע["״']?מ/g,'').replace(/["'״׳\-–.,()]/g,' ').replace(/\s+/g,' ').trim();
 const domain=w=>String(w||'').toLowerCase().trim().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
 
 /* ---------- reference data ---------- */
-const CITIES={'חיפה':[34.99,32.79,'חיפה והקריות'],'קיסריה':[34.90,32.50,'חיפה והקריות'],'נצרת':[35.30,32.70,'צפון'],'כרמיאל':[35.30,32.92,'צפון'],'עפולה':[35.29,32.61,'צפון'],'קריית שמונה':[35.57,33.21,'צפון'],'טבריה':[35.53,32.79,'צפון'],'נתניה':[34.86,32.33,'שרון'],'הרצליה':[34.84,32.16,'שרון'],'כפר סבא':[34.91,32.18,'שרון'],'תל אביב':[34.78,32.08,'גוש דן'],'רמת גן':[34.82,32.07,'גוש דן'],'חולון':[34.78,32.01,'גוש דן'],'פתח תקווה':[34.89,32.09,'גוש דן'],'ראשון לציון':[34.80,31.97,'גוש דן'],'רחובות':[34.81,31.89,'שפלה'],'מודיעין':[35.01,31.90,'שפלה'],'בית שמש':[34.99,31.75,'ירושלים'],'ירושלים':[35.21,31.77,'ירושלים'],'אשדוד':[34.65,31.80,'דרום'],'באר שבע':[34.79,31.25,'דרום'],'אילת':[34.95,29.56,'דרום'],'עכו':[35.08,32.93,'צפון'],'נהריה':[35.10,33.01,'צפון'],'צפת':[35.50,32.96,'צפון'],'קריית אתא':[35.11,32.81,'חיפה והקריות'],'קריית ביאליק':[35.08,32.83,'חיפה והקריות'],'יקנעם':[35.10,32.66,'חיפה והקריות'],'חדרה':[34.92,32.43,'שרון'],'רעננה':[34.87,32.18,'שרון'],'הוד השרון':[34.89,32.15,'שרון'],'ראש העין':[34.96,32.10,'גוש דן'],'בני ברק':[34.83,32.08,'גוש דן'],'גבעתיים':[34.81,32.07,'גוש דן'],'בת ים':[34.75,32.02,'גוש דן'],'אור יהודה':[34.85,32.03,'גוש דן'],'יהוד':[34.88,32.03,'גוש דן'],'לוד':[34.89,31.95,'שפלה'],'רמלה':[34.87,31.93,'שפלה'],'נס ציונה':[34.80,31.93,'שפלה'],'יבנה':[34.74,31.88,'שפלה'],'גדרה':[34.78,31.81,'שפלה'],'קריית גת':[34.76,31.61,'דרום'],'אשקלון':[34.57,31.67,'דרום'],'שדרות':[34.59,31.52,'דרום'],'נתיבות':[34.59,31.42,'דרום'],'דימונה':[35.03,31.07,'דרום'],'ערד':[35.21,31.26,'דרום'],'מעלה אדומים':[35.30,31.77,'ירושלים'],'מבשרת ציון':[35.15,31.80,'ירושלים'],'כפר יונה':[34.93,32.32,'שרון'],'אום אל פחם':[35.15,32.52,'חיפה והקריות'],'שפרעם':[35.17,32.81,'צפון'],'בית שאן':[35.50,32.50,'צפון'],'מגדל העמק':[35.24,32.68,'צפון'],'קיסריה':[34.90,32.50,'חיפה והקריות']};
+const CITIES={'חיפה':[34.99,32.79,'חיפה והקריות'],'קיסריה':[34.90,32.50,'חיפה והקריות'],'נצרת':[35.30,32.70,'צפון'],'כרמיאל':[35.30,32.92,'צפון'],'עפולה':[35.29,32.61,'צפון'],'קריית שמונה':[35.57,33.21,'צפון'],'טבריה':[35.53,32.79,'צפון'],'נתניה':[34.86,32.33,'שרון'],'הרצליה':[34.84,32.16,'שרון'],'כפר סבא':[34.91,32.18,'שרון'],'תל אביב':[34.78,32.08,'גוש דן'],'רמת גן':[34.82,32.07,'גוש דן'],'חולון':[34.78,32.01,'גוש דן'],'פתח תקווה':[34.89,32.09,'גוש דן'],'ראשון לציון':[34.80,31.97,'גוש דן'],'רחובות':[34.81,31.89,'שפלה'],'מודיעין':[35.01,31.90,'שפלה'],'בית שמש':[34.99,31.75,'ירושלים'],'ירושלים':[35.21,31.77,'ירושלים'],'אשדוד':[34.65,31.80,'דרום'],'באר שבע':[34.79,31.25,'דרום'],'אילת':[34.95,29.56,'דרום'],'עכו':[35.08,32.93,'צפון'],'נהריה':[35.10,33.01,'צפון'],'צפת':[35.50,32.96,'צפון'],'קריית אתא':[35.11,32.81,'חיפה והקריות'],'קריית ביאליק':[35.08,32.83,'חיפה והקריות'],'יקנעם':[35.10,32.66,'חיפה והקריות'],'חדרה':[34.92,32.43,'שרון'],'רעננה':[34.87,32.18,'שרון'],'הוד השרון':[34.89,32.15,'שרון'],'ראש העין':[34.96,32.10,'גוש דן'],'בני ברק':[34.83,32.08,'גוש דן'],'גבעתיים':[34.81,32.07,'גוש דן'],'בת ים':[34.75,32.02,'גוש דן'],'אור יהודה':[34.85,32.03,'גוש דן'],'יהוד':[34.88,32.03,'גוש דן'],'לוד':[34.89,31.95,'שפלה'],'רמלה':[34.87,31.93,'שפלה'],'נס ציונה':[34.80,31.93,'שפלה'],'יבנה':[34.74,31.88,'שפלה'],'גדרה':[34.78,31.81,'שפלה'],'קריית גת':[34.76,31.61,'דרום'],'אשקלון':[34.57,31.67,'דרום'],'שדרות':[34.59,31.52,'דרום'],'נתיבות':[34.59,31.42,'דרום'],'דימונה':[35.03,31.07,'דרום'],'ערד':[35.21,31.26,'דרום'],'מעלה אדומים':[35.30,31.77,'ירושלים'],'מבשרת ציון':[35.15,31.80,'ירושלים'],'כפר יונה':[34.93,32.32,'שרון'],'אום אל פחם':[35.15,32.52,'חיפה והקריות'],'שפרעם':[35.17,32.81,'צפון'],'בית שאן':[35.50,32.50,'צפון'],'מגדל העמק':[35.24,32.68,'צפון'],'קיסריה':[34.90,32.50,'חיפה והקריות'],'שוהם':[34.95,31.99,'שפלה'],'כנות':[34.76,31.80,'שפלה'],'נשר':[35.04,32.77,'חיפה והקריות'],'נווה אילן':[35.08,31.81,'ירושלים']};
+const regionOf=b=>CITIES[b.city]?.[2]||b.region||'';
 const REGIONS=[...new Set(Object.values(CITIES).map(c=>c[2]))];
 const STAGES=[['new','חדש','#6b7785'],['sent','נשלחה פנייה','#0b5cc0'],['talked','דיברנו','#0d7f86'],['need','יש צורך','#b26a00'],['transferred','הועבר לספק','#3b4fd8'],['offer','התקבלה הצעה','#b8327a'],['closed','נסגר','#0f7a43'],['lost','לא מעוניין','#8a3a33']];
 const STG=Object.fromEntries(STAGES.map(s=>[s[0],s]));
@@ -349,8 +350,8 @@ const OUTL=Object.fromEntries(Object.values(OUT).flat());
 const isContact=a=>a.ch!=='note'&&['done','sent','received'].includes(a.outcome);
 const isAttempt=a=>['noanswer','voicemail'].includes(a.outcome);
 const FLEET=[['','כל גדלי הצי'],['unknown','לא ידוע'],['1-5','1–5'],['6-20','6–20'],['21-50','21–50'],['51+','51 ומעלה']];
-const SUPPLIERS=['נתיב ליסינג','דרך ליסינג','צומת רכב'];
-const LTYPES=['מטה','סניף','מוסך','מחסן','דואר'];
+const supNames=cur=>[...new Set([...(S.suppliers||[]).map(x=>x.name),...(cur?[cur]:[])])];
+const LTYPES=['מטה','סניף','משרד','כתובת קשר','כתובת עסקית','אתר פעילות','מרכז שירות','מוסך','מחסן','כתובת איסוף','דואר'];
 
 
 /* ---------- demo data (fictional, removable) ---------- */
@@ -548,13 +549,13 @@ function matches(b,q){if(!q)return true;const n=normName(q),dg=q.replace(/\D/g,'
  return false}
 function filtered(){const f=U.f;
  return S.biz.filter(b=>canSee(b)&&matches(b,U.q)
-  &&(!f.region||CITIES[b.city]?.[2]===f.region)&&(!f.city||b.city===f.city)&&(!f.ind||b.ind===f.ind)
+  &&(!f.region||regionOf(b)===f.region)&&(!f.city||b.city===f.city)&&(!f.ind||b.ind===f.ind)
   &&(!f.stage||(f.stage==='dnc'?b.dnc:f.stage==='notnow'?!!b.notNow:b.stage===f.stage))&&(!f.owner||b.owner===f.owner)
   &&(!f.fleet||fleetBucket(b)===f.fleet)&&(!f.hq||dv(b).hq===f.hq)&&(!f.queue||inQueue(b,f.queue)))}
 function sorted(list){const L=[...list];
  if(U.sort==='name')L.sort((a,b)=>a.name.localeCompare(b.name,'he'));
  else if(U.sort==='last')L.sort((a,b)=>(dv(b).last?.at||0)-(dv(a).last?.at||0));
- else L.sort((a,b)=>(dv(a).next?.due??9e15)-(dv(b).next?.due??9e15)||a.name.localeCompare(b.name,'he'));
+ else L.sort((a,b)=>(dv(a).next?.due??9e15)-(dv(b).next?.due??9e15)||(b.prio?1:0)-(a.prio?1:0)||a.name.localeCompare(b.name,'he'));
  return L}
 
 /* ---------- mutations with undo ---------- */
@@ -573,6 +574,7 @@ function renderNav(){const c=counts();
  ${VIEWS.map(([v,l,i])=>`<button class="nav" data-a="view" data-v="${v}" aria-current="${U.view===v}">${ic(i)}<span class="lbl">${l}</span><span class="n ${v==='today'&&c.today?'hot':''}">${c[v]}</span></button>`).join('')}
  <button class="nav add" data-a="add-biz" title="הוסף עסק (N)">${ic('plus')}<span class="lbl">הוסף עסק</span></button>
  <div class="foot">
+ <button class="nav" data-a="suppliers" title="ספקים">${ic('car')}<span class="lbl">ספקים · ${(S.suppliers||[]).length}</span></button>
  <button class="nav" data-a="import" title="ייבוא CSV">${ic('imp')}<span class="lbl">ייבוא CSV</span></button>
  <button class="nav" data-a="export" title="ייצוא לפי הסינון">${ic('exp')}<span class="lbl">ייצוא לפי הסינון</span></button>
  <button class="nav" data-a="account" title="החלפת משתמש">${av(S.me)}<span class="lbl">${esc(me().name)} · חשבון</span></button>
@@ -597,7 +599,7 @@ function bizRow(b,opts={}){const d=dv(b);const nx=d.next;const late=nx&&lateTxt(
  const lastTxt=d.last?when(d.last.at)+' · '+CH[d.last.ch][0]:(d.attempt?'טרם תועד קשר':'טרם תועד');
  const att=!d.last&&d.attempt?`<span class="small muted">ניסיון אחרון: ${when(d.attempt.at)}</span>`:'';
  return `<div class="row ${U.sel===b.id?'on':''}" role="button" tabindex="0" data-a="open" data-id="${b.id}">
- <div class="r1"><b>${esc(b.name)}</b><span class="city">${esc(b.city)}</span>${b.demo?'<span class="chip" style="--c:#6b7785">הדגמה</span>':''}${b.dnc?`<span class="chip dnc">${ic('ban')}אין לפנות</span>`:''}${b.notNow?`<span class="chip nn">לא עכשיו</span>`:''}</div>
+ <div class="r1"><b>${esc(b.name)}</b><span class="city">${esc(b.city||regionOf(b))}</span>${b.prio?'<span class="chip" style="--c:#b26a00">לפנות קודם</span>':''}${b.demo?'<span class="chip" style="--c:#6b7785">הדגמה</span>':''}${b.dnc?`<span class="chip dnc">${ic('ban')}אין לפנות</span>`:''}${b.notNow?`<span class="chip nn">לא עכשיו</span>`:''}</div>
  <div class="r2"><span>${esc(b.ind)}</span>${stageChip(b.stage)}${!d.touched&&!b.dnc?'<span class="chip" style="--c:#6b7785">טרם פנו</span>':''}${opts.hq?`<span class="chip ${HQL[d.hq][1]}">${HQL[d.hq][0]}</span>`:''}</div>
  <div class="r3"><span><i>קשר אחרון</i>${esc(lastTxt)}${att}</span><span><i>הפעולה הבאה</i>${nx?`<span class="${late?'late':''}">${esc(late||when(nx.due))}</span><span class="small" style="display:block">${esc(nx.title)}</span>`:'<span class="muted">אין פעולה מתוכננת</span>'}</span></div>
  ${opts.noact?'':`<div class="r4"><button class="btn sm" data-a="log" data-id="${b.id}">${ic('note')}תעד קשר</button><button class="btn sm wa ${b.dnc?'off':''}" data-a="wa" data-id="${b.id}">${ic('wa')}וואטסאפ</button></div>`}</div>`}
@@ -706,12 +708,12 @@ function viewDetail(){const b=getB(U.sel);
  const tabs=[['overview','סקירה'],['contacts',`אנשי קשר · ${cs.length}`],['activity',`פעילות · ${as.length}`],['opps',`הזדמנויות · ${os.length}`],['locs',`מיקומים · ${ls.length}`]];
  let pane='';
  if(U.tab==='overview'){const fl=b.fleet&&b.fleet.n?`${b.fleet.n} רכבים · ${b.fleet.ver?'מאומת':'משוער'}`:'לא ידוע';
-  pane=`<dl class="kv"><dt>שם תצוגה</dt><dd>${esc(b.name)}${b.alias?` <span class="muted">(${esc(b.alias)})</span>`:''}</dd><dt>סוג גוף</dt><dd>${esc(b.kind)}</dd><dt>תחום</dt><dd>${esc(b.ind)}</dd>
+  pane=`${b.brief?`<div class="hint" style="margin-top:12px;color:var(--ink);white-space:pre-line"><b>מה ידוע ולמי לפנות</b><br>${esc(b.brief)}</div>`:''}<dl class="kv"><dt>שם תצוגה</dt><dd>${esc(b.name)}${b.alias?` <span class="muted">(${esc(b.alias)})</span>`:''}</dd><dt>סוג גוף</dt><dd>${esc(b.kind)}</dd><dt>תחום</dt><dd>${esc(b.ind)}</dd>
   <dt>אתר</dt><dd>${b.web?`<a href="${esc(b.web)}" target="_blank" rel="noopener">${ltr(domain(b.web))}</a>`:'<span class="muted">לא ידוע</span>'}</dd>
   <dt>טלפון מרכזייה</dt><dd>${b.phone?ltr(showPhone(b.phone))+(b.phoneWa?' <span class="tag">מתאים לוואטסאפ</span>':''):'<span class="muted">לא ידוע</span>'}</dd>
   <dt>אימייל כללי</dt><dd>${b.email?ltr(b.email):'<span class="muted">לא ידוע</span>'}</dd><dt>אחראי</dt><dd>${av(b.owner)} ${esc(user(b.owner).name)}</dd>
   <dt>כתובת מטה</dt><dd>${h&&h.status==='verified'?`${esc(h.street)}, ${esc(h.city)}<div class="small muted">מקור: ${esc(h.src)} · אומת ${esc(when(h.verAt))}</div>`:h?`<span class="chip hqn">דרוש אימות</span> <span class="small muted">${esc(h.city)} · ${esc(h.src)}</span>`:'<span class="chip hq0">אין כתובת מטה</span>'}</dd>
-  <dt>גודל צי</dt><dd>${fl}</dd><dt>מקור הליד</dt><dd>${esc(b.src)}</dd></dl>
+  <dt>גודל צי</dt><dd>${fl}</dd><dt>מקור הליד</dt><dd>${esc(b.src)}${b.srcUrl?` · <a href="${esc(b.srcUrl)}" target="_blank" rel="noopener">פתיחת המקור</a>`:''}</dd></dl>
   <div class="foot"><button class="btn sm" data-a="edit-biz" data-id="${b.id}">${ic('edit')}עריכת פרטים</button>${b.dnc?'':`<button class="btn sm ghost" data-a="dnc" data-id="${b.id}" style="color:var(--red)">${ic('ban')}סימון ״אין לפנות״</button>`}</div>
   <div class="stamp">עודכן לאחרונה ע״י ${esc(user(b.upd?.by).name)} · ${esc(when(b.upd?.at))}</div>`}
  if(U.tab==='contacts'){pane=cs.map(c=>`<div class="card"><div class="h"><b>${esc(c.name)}</b>${c.primary?`<span class="chip" style="--c:#b26a00">${ic('star')}ראשי</span>`:''}<span class="chip" style="--c:${c.active?'#0f7a43':'#6b7785'}">${c.active?'פעיל':'עזב'}</span><span class="muted small">${esc(c.role)}</span><span style="margin-inline-start:auto;display:flex;gap:4px">${!c.primary&&c.active?`<button class="btn sm ghost" data-a="primary" data-id="${c.id}">הפוך לראשי</button>`:''}<button class="icbtn" data-a="edit-contact" data-id="${c.id}" aria-label="עריכה">${ic('edit')}</button></span></div>
@@ -733,7 +735,7 @@ function viewDetail(){const b=getB(U.sel);
   ${l.status==='verified'&&l.lat!=null?`<div class="r4"><a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat.toFixed(5)},${l.lon.toFixed(5)}" target="_blank" rel="noopener">${ic('nav')}ניווט</a></div>`:''}</div>`).join('')+`<div class="foot" style="margin-top:12px"><button class="btn sm" data-a="add-loc" data-id="${b.id}">${ic('plus')}מיקום</button></div><p class="small muted">כתובת למשלוח דואר או סניף שירות לא מסומנים כמטה בלי ראיה. רק הכתובת העסקית נשלחת לשירות המפה.</p>`}
  const waOk=!b.dnc&&waTargets(b).length;
  return `<div class="dh" id="dh"><button class="btn ghost back" data-a="close">${ic('back')}חזרה</button>
- <div style="display:flex;gap:10px;align-items:start"><div style="flex:1"><h2>${esc(b.name)}</h2><div class="k">${esc(b.kind)} · ${esc(b.ind)} · ${esc(b.city)}${CITIES[b.city]?' · '+CITIES[b.city][2]:''}</div></div><button class="icbtn hide-sm" data-a="close" aria-label="סגירת הכרטיס">${ic('x')}</button></div>
+ <div style="display:flex;gap:10px;align-items:start"><div style="flex:1"><h2>${esc(b.name)}</h2><div class="k">${esc(b.kind)} · ${esc(b.ind)}${b.city?' · '+esc(b.city):''}${regionOf(b)&&regionOf(b)!==b.city?' · '+esc(regionOf(b)):''}</div></div><button class="icbtn hide-sm" data-a="close" aria-label="סגירת הכרטיס">${ic('x')}</button></div>
  <div class="bar"><select class="sel" id="stage" aria-label="שלב" ${b.dnc?'disabled':''}>${STAGES.map(s=>`<option value="${s[0]}" ${b.stage===s[0]?'selected':''}>שלב: ${s[1]}</option>`).join('')}<option disabled>──────</option><option value="@notnow">לא עכשיו…</option><option value="@dnc">אין לפנות…</option></select>
  <button class="btn pri" data-a="log" data-id="${b.id}">${ic('note')}תעד קשר</button><button class="btn wa ${waOk?'':'off'}" data-a="wa" data-id="${b.id}">${ic('wa')}וואטסאפ</button><button class="btn" data-a="new-task" data-id="${b.id}">${ic('clock')}משימה</button></div></div>
  ${b.dnc?`<div class="banner dnc">${ic('ban')}<span><b>אין לפנות.</b> העסק מוחרג מהתורים ולא ניתן לפתוח פנייה חדשה.</span><button class="btn sm" data-a="undnc" data-id="${b.id}">פתיחה מחדש</button></div>`:''}
@@ -808,6 +810,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  case 'mz':if(el.dataset.v==='fit')fitMap();else{MV.k=Math.min(Math.max(MV.k*(el.dataset.v==='in'?1.6:1/1.6),.9),40);drawMap()}break;
  case 'focus-pin':{const h=hqOf(id);if(U.mapList){openBiz(id);break}MV.cx=wx(h.lon);MV.cy=wy(h.lat);MV.k=Math.max(MV.k,6);MV.pop=h.id;U.sel=null;render();break}
  case 'palette':palette();break;
+ case 'suppliers':suppliersDialog();break;
  case 'demo-add':addDemo();break;
  case 'demo-del':demoDelDialog();break;
  }});
@@ -881,7 +884,7 @@ function waDialog(bid,cid){const b=getB(bid);if(!canSee(b))return;if(b.dnc){waBl
  if(!T.length){openSheet('וואטסאפ · '+b.name,`<div class="hint warn">אין איש קשר עם מספר נייד שסומן כמתאים לוואטסאפ. מספר מרכזייה לא נפתח בוואטסאפ אלא אם סומן ככזה.</div><div class="foot"><button class="btn pri" id="addc">${ic('plus')}הוספת איש קשר</button><button class="btn" id="edb">${ic('edit')}עריכת טלפון המרכזייה</button></div>`,r=>{r.querySelector('#addc').onclick=()=>{closeSheet();contactDialog(bid)};r.querySelector('#edb').onclick=()=>{closeSheet();bizDialog(bid)}});return}
  const st={t:(T.find(x=>x.id===cid)||T[0]).id,draft:'',step:1,kind:'quote'};
  const first=n=>(n||'').split(' ')[0];
- const tpl=()=>{const c=contact(st.t);const nm=c?first(c.name):'';return [['היכרות',`שלום${nm?' '+nm:''}, כאן ${me().name}, ליסינג לעסקים. אשמח לתאם שיחה קצרה על רכבי העבודה שלכם. מתי נוח השבוע?`],['מעקב',`היי${nm?' '+nm:''}, רציתי לבדוק אם הספקת לעבור על מה שדיברנו. מתי נוח לדבר?`],['לפני החלפה',`שלום${nm?' '+nm:''}, מועד החלפת הרכבים מתקרב. אשמח לעזור להשוות הצעות מבעוד מועד.`]]};
+ const tpl=()=>{const c=contact(st.t);const nm=c?first(c.name):'';return [['שאלת פתיחה',`שלום, מי אצלכם מטפל ברכבי השירות? אני בודק עם עסקים שיש להם מסחריות שטח אם יש רכב אחד שמתוכנן להחלפה בקרוב. אם זה רלוונטי, אשמח להבין מה הרכב צריך לשאת ומה חשוב לכם ברכב חלופי.`],['היכרות',`שלום${nm?' '+nm:''}, כאן ${me().name}, ליסינג לעסקים. אשמח לתאם שיחה קצרה על רכבי העבודה שלכם. מתי נוח השבוע?`],['מעקב',`היי${nm?' '+nm:''}, רציתי לבדוק אם הספקת לעבור על מה שדיברנו. מתי נוח לדבר?`],['לפני החלפה',`שלום${nm?' '+nm:''}, מועד החלפת הרכבים מתקרב. אשמח לעזור להשוות הצעות מבעוד מועד.`]]};
  function mount(r){const B=r.querySelector('.sh-b');const tg=T.find(x=>x.id===st.t);const digits=tg.phone.replace(/\D/g,'');const href=`https://wa.me/${digits}${st.draft.trim()?'?text='+encodeURIComponent(st.draft.trim()):''}`;
   if(st.step===1)B.innerHTML=`${fld('to','למי',`<select id="to">${T.map(t=>opt(t.id,t.label+' · '+showPhone(t.phone),st.t)).join('')}</select>`)}
   <div class="small muted">יפתח את ${ltr('+'+digits)} · הקישור נבנה מספרות בלבד</div>
@@ -934,7 +937,7 @@ function undncDialog(bid){const b=getB(bid);openSheet('פתיחה מחדש · '+
 
 /* filters */
 function filterDialog(){const vis=S.biz.filter(canSee);const f={...U.f};const uniq=k=>[...new Set(vis.map(b=>b[k]))].sort((a,b)=>a.localeCompare(b,'he'));
- openSheet('סינון',`<div class="f2">${fld('fr','אזור',`<select id="fr">${opt('','כל האזורים',f.region)}${REGIONS.map(r=>opt(r,r,f.region)).join('')}</select>`)}${fld('fc','עיר',`<select id="fc">${opt('','כל הערים',f.city)}${uniq('city').map(c=>opt(c,c,f.city)).join('')}</select>`)}
+ openSheet('סינון',`<div class="f2">${fld('fr','אזור',`<select id="fr">${opt('','כל האזורים',f.region)}${[...new Set([...REGIONS,...vis.map(regionOf).filter(Boolean)])].map(r=>opt(r,r,f.region)).join('')}</select>`)}${fld('fc','עיר',`<select id="fc">${opt('','כל הערים',f.city)}${uniq('city').map(c=>opt(c,c,f.city)).join('')}</select>`)}
  ${fld('fi','ענף',`<select id="fi">${opt('','כל הענפים',f.ind)}${uniq('ind').map(c=>opt(c,c,f.ind)).join('')}</select>`)}${fld('fs','שלב',`<select id="fs">${opt('','כל השלבים',f.stage)}${STAGES.map(s=>opt(s[0],s[1],f.stage)).join('')}${opt('notnow','לא עכשיו',f.stage)}${opt('dnc','אין לפנות',f.stage)}</select>`)}
  ${isOwner()?fld('fo','אחראי',`<select id="fo">${opt('','כל האחראים',f.owner)}${S.users.map(u=>opt(u.id,u.name,f.owner)).join('')}</select>`):''}${fld('ff','גודל צי',`<select id="ff">${FLEET.map(x=>opt(x[0],x[1],f.fleet)).join('')}</select>`)}
  ${fld('fh','אימות מטה',`<select id="fh">${opt('','הכול',f.hq)}${Object.entries(HQL).map(([k,[l]])=>opt(k,l,f.hq)).join('')}</select>`)}${fld('fq','תור',`<select id="fq">${opt('','ללא',f.queue)}${Object.entries(QUEUES).map(([k,l])=>opt(k,l,f.queue)).join('')}</select>`)}</div>
@@ -954,14 +957,14 @@ function bizDialog(id){const b=id?getB(id):null;const v=b||{name:'',alias:'',kin
  ${inp('bp','טלפון מרכזייה',showPhone(v.phone),'dir="ltr" inputmode="tel"')}${inp('be','אימייל כללי',v.email,'dir="ltr" inputmode="email"')}
  ${isOwner()?fld('bo','אחראי',`<select id="bo">${S.users.map(u=>opt(u.id,u.name,v.owner)).join('')}</select>`):''}${inp('bs','מקור',v.src,'placeholder="מיפוי, הפניה, אתר"')}
  ${inp('bf','גודל צי (אם ידוע)',v.fleet?.n||'','inputmode="numeric" placeholder="לא ידוע"')}${fld('bv','מצב הנתון',`<select id="bv">${opt('0','משוער',v.fleet?.ver?1:0)}${opt('1','מאומת',v.fleet?.ver?1:0)}</select>`)}</div>
- <label class="chk"><input type="checkbox" id="bwa" ${v.phoneWa?'checked':''}> מספר המרכזייה מתאים לוואטסאפ</label>
+ ${fld('bb','מה ידוע ולמי לפנות',`<textarea id="bb">${esc(v.brief||'')}</textarea>`)}<label class="chk"><input type="checkbox" id="bpr" ${v.prio?'checked':''}> לפנות קודם</label><label class="chk"><input type="checkbox" id="bwa" ${v.phoneWa?'checked':''}> מספר המרכזייה מתאים לוואטסאפ</label>
  <p class="small muted">לא מסיקים גודל צי מתחום העיסוק. כתובת מטה מוסיפים בלשונית ״מיקומים״ אחרי אימות.</p>
  <div id="dup"></div><div class="foot"><button class="btn pri" id="ok">${ic('check')}${b?'שמירה':'הוספה'}</button><button class="btn ghost" data-s="c">ביטול</button></div>`,r=>{
   const read=()=>({name:val('bn').trim(),alias:val('ba').trim(),kind:val('bk'),ind:val('bi').trim(),city:val('bc').trim(),web:val('bw').trim(),phone:normPhone(val('bp')),email:val('be').trim(),src:val('bs').trim()});
   const check=()=>{const d=dupes(read(),id);r.querySelector('#dup').innerHTML=d.length?`<div class="hint warn"><b>כפילות אפשרית:</b> ${d.map(x=>`${esc(x.b.name)} (${esc(x.b.city)}) · ${x.r.join(', ')}`).join(' · ')}<br>אין מיזוג אוטומטי. אפשר לשמור בכל זאת כעסק נפרד, למשל סניף אחר.</div>`:''};
   r.querySelector('.sh-b').addEventListener('input',check);r.querySelector('.sh-b').addEventListener('change',check);check();r.querySelector('[data-s=c]').onclick=closeSheet;
   r.querySelector('#ok').onclick=()=>{const x=read();if(!x.name){r.querySelector('#bn').focus();return}if(x.web&&!/^https?:/.test(x.web))x.web='https://'+x.web;
-   const n=parseInt(val('bf'),10);x.fleet=n>0?{n,ver:val('bv')==='1'}:null;x.phoneWa=chk('bwa');x.owner=isOwner()?val('bo'):(b?b.owner:S.me);closeSheet();
+   const n=parseInt(val('bf'),10);x.fleet=n>0?{n,ver:val('bv')==='1'}:null;x.phoneWa=chk('bwa');x.brief=val('bb').trim();x.prio=chk('bpr');x.owner=isOwner()?val('bo'):(b?b.owner:S.me);closeSheet();
    if(b)commit('הפרטים נשמרו',()=>{Object.assign(b,x)},b.id);else{const nb={id:uid('b'),...x,stage:'new',dnc:false,notNow:null,upd:{by:S.me,at:now()}};commit('העסק נוסף',()=>{S.biz.push(nb)});openBiz(nb.id)}}},true)}
 
 function contactDialog(bid,cid){const c=cid?contact(cid):null;const v=c||{name:'',role:'',pref:'phone',phone:'',waOk:true,email:'',src:'',active:true,primary:!contactsOf(bid).length,auth:''};
@@ -978,7 +981,7 @@ function oppDialog(bid,oid,forceStage){const o=oid?S.opps.find(x=>x.id===oid):nu
  const m=r=>{r.querySelector('.sh-b').innerHTML=`<div class="f2">${inp('ot','כותרת',v.title,'placeholder="החלפת רכבי שירות"')}${fld('os','שלב מסחרי',`<select id="os">${ostages.map(s=>opt(s[0],s[1],v.stage)).join('')}</select>`)}
  ${inp('oq','כמות רכבים',v.qty??'','inputmode="numeric" placeholder="לא ידוע"')}${fld('ov','מצב הכמות',`<select id="ov">${opt('0','משוערת',v.qtyVer?1:0)}${opt('1','מאומתת',v.qtyVer?1:0)}</select>`)}
  ${inp('oy','סוגי רכבים',v.types)}${inp('ok2','נסועה',v.km,'placeholder="כ־40,000 בשנה"')}${fld('or','מועד החלפה',`<input id="or" type="date" value="${esc(v.replace)}">`)}<div class="f"><span>&nbsp;</span><label class="chk"><input type="checkbox" id="osb" ${v.sub?'checked':''}> נדרש רכב חלופי</label></div></div>
- <h3 style="font-size:17px;margin-top:6px">הפניה לספק</h3><div class="f2">${fld('osp','ספק',`<select id="osp">${opt('','לא הועבר',v.supplier)}${SUPPLIERS.map(s=>opt(s,s,v.supplier)).join('')}</select>`)}${fld('ota','תאריך העברה',`<input id="ota" type="date" value="${esc(v.transferAt)}">`)}
+ <h3 style="font-size:17px;margin-top:6px">הפניה לספק</h3><div class="f2">${fld('osp','ספק',`<select id="osp">${opt('','לא הועבר',v.supplier)}${supNames(v.supplier).map(s=>opt(s,s,v.supplier)).join('')}</select>`)}${fld('ota','תאריך העברה',`<input id="ota" type="date" value="${esc(v.transferAt)}">`)}
  ${inp('osh','אילו פרטים הועברו',v.shared,'placeholder="שם, טלפון, כמות"')}${fld('orc','הספק אישר קליטה',`<input id="orc" type="date" value="${esc(v.receiptAt)}">`)}</div>
  <label class="chk"><input type="checkbox" id="ocn" ${v.consent?'checked':''}> הלקוח אישר העברת פרטים לספק</label>
  ${isOwner()?inp('ocm','עמלה (רק כשנקבעה · גלוי לבעלים)',v.commission,'placeholder="לא נקבעה"'):''}
@@ -1043,7 +1046,7 @@ function importDialog(){let rows=null,map=[];
  openSheet('ייבוא עסקים מ־CSV','',m,true)}
 function exportDialog(){const L=sorted(filtered());const cq=s=>/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
  const build=withTxt=>{const H=['שם עסק','כינוי','עיר','אזור','ענף','שלב','אין לפנות','אחראי','טלפון מרכזייה','אתר','קשר אחרון','הפעולה הבאה','מטה'];if(withTxt)H.push('סיכום אחרון');
-  return [H,...L.map(b=>{const d=dv(b);const r=[b.name,b.alias,b.city,CITIES[b.city]?.[2]||'',b.ind,STG[b.stage][1],b.dnc?'כן':'',user(b.owner).name,showPhone(b.phone),domain(b.web),d.last?ymd(d.last.at):'טרם תועד',d.next?ymd(d.next.due)+' '+d.next.title:'',HQL[d.hq][0]];if(withTxt)r.push(d.msg?.text||'');return r})].map(r=>r.map(x=>cq(String(x??''))).join(',')).join('\n')};
+  return [H,...L.map(b=>{const d=dv(b);const r=[b.name,b.alias,b.city,regionOf(b),b.ind,STG[b.stage][1],b.dnc?'כן':'',user(b.owner).name,showPhone(b.phone),domain(b.web),d.last?ymd(d.last.at):'טרם תועד',d.next?ymd(d.next.due)+' '+d.next.title:'',HQL[d.hq][0]];if(withTxt)r.push(d.msg?.text||'');return r})].map(r=>r.map(x=>cq(String(x??''))).join(',')).join('\n')};
  openSheet('ייצוא לפי הסינון הפעיל',`<p>${L.length} עסקים לפי החיפוש והסינון הנוכחיים.</p><label class="chk"><input type="checkbox" id="wt"> לכלול תוכן שיחות וסיכומים (כבוי כברירת מחדל)</label>${fld('out','CSV',`<textarea id="out" readonly style="min-height:180px;font-size:13px" dir="auto">${esc(build(false))}</textarea>`)}
  <div class="foot"><button class="btn pri" id="dlc">${ic('imp')}הורדת קובץ CSV</button><button class="btn" id="cp">העתקה</button></div>`,r=>{r.querySelector('#wt').onchange=e=>{r.querySelector('#out').value=build(e.target.checked)};
   r.querySelector('#dlc').onclick=()=>dl('maslul-'+ymd(now())+'.csv','\uFEFF'+r.querySelector('#out').value,'text/csv;charset=utf-8');r.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(r.querySelector('#out').value);toast('הועתק')}catch(e){const t=r.querySelector('#out');t.select();toast('סמנו והעתיקו ידנית (Ctrl C)')}}},true)}
@@ -1055,6 +1058,10 @@ function accountDialog(){openSheet('חשבון',`${inp('un','השם שלך (מו
   if(u==='bak'){dl('maslul-backup-'+ymd(now())+'.json',JSON.stringify(S,null,1),'application/json');return}
   closeSheet();if(u==='dadd'){addDemo();return}if(u==='ddel'){demoDelDialog();return}if(u==='imp')importDialog();if(u==='exp')exportDialog();
   if(u==='out'){await fetch('/api/logout',{method:'POST'}).catch(()=>{});try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}))}
+function suppliersDialog(){const L=S.suppliers||[];openSheet('ספקים וגופי השוואה',`<p class="small muted">ספקים, לא לקוחות. אין לערבב ביניהם. תנאי הפניה ועמלות טרם אומתו; לפני מסירת ליד לבקש בכתב תנאי הפניה, שיוך ליד, מועד זכאות לעמלה ומי מטפל בלקוח.</p>
+ ${L.map(x=>`<div class="card"><div class="h"><b>${esc(x.name)}</b><span class="chip" style="--c:${x.group==='pilot'?'#0b5cc0':'#6b7785'}">${x.group==='pilot'?'להשוואת פיילוט':'שחקן שוק'}</span></div>${x.note?`<div class="small">${esc(x.note)}</div>`:''}
+ <div class="small">${[...(x.phones||[]).map(p=>esc(p[0])+' '+ltr(p[1])),...(x.emails||[]).map(e=>ltr(e))].join(' · ')}</div>${x.url?`<div class="small"><a href="${esc(x.url)}" target="_blank" rel="noopener">${ltr(domain(x.url))}</a></div>`:''}
+ ${(x.people||[]).length?`<details><summary class="small" style="cursor:pointer;padding:4px 0">אנשי קשר · ${x.people.length}</summary>${x.people.map(q=>`<div class="small" style="padding:3px 0"><b>${esc(q.name)}</b>, ${esc(q.role)}${q.area?' · '+esc(q.area):''}<br>${[q.phone?ltr(q.phone):'',q.email?ltr(q.email):''].filter(Boolean).join(' · ')}</div>`).join('')}</details>`:''}</div>`).join('')||'<div class="empty">אין ספקים ברשימה.</div>'}`,null,true)}
 function demoDelDialog(){const n=S.biz.filter(b=>b.demo).length;openSheet('מחיקת נתוני ההדגמה',`<p>יימחקו ${n} העסקים הבדויים וכל מה שקשור אליהם: אנשי קשר, פעילות, משימות, הזדמנויות ומיקומים. עסקים אמיתיים שהוספת לא ייפגעו.</p><div class="foot"><button class="btn pri" id="ok" style="background:var(--red);border-color:var(--red)">מחיקה</button><button class="btn ghost" id="no">ביטול</button></div>`,r=>{r.querySelector('#no').onclick=closeSheet;r.querySelector('#ok').onclick=()=>{closeSheet();removeDemo()}})}
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function showLogin(err){let L=document.getElementById('login');if(!L){L=document.createElement('div');L.id='login';document.body.appendChild(L)}
